@@ -524,7 +524,15 @@ a{ color: inherit; text-decoration: none; }
   bottom: 0;
   -webkit-mask-image: linear-gradient(to top, #000 50%, transparent);
   mask-image: linear-gradient(to top, #000 50%, transparent);
+  transition: opacity .3s var(--ease);
 }
+
+/* No rodape o desfoque sai de cena. Ele existe para amaciar o conteudo que
+   passa por tras da barra, e no rodape nao ha nada passando: ha os contatos e
+   o seletor de idioma, que sao justamente o que a pessoa precisa ler e
+   acertar com o dedo. Desfocar os alvos de clique da ultima tela da pagina
+   era o contrario do que ele serve para fazer. */
+.rodape-a-vista .blur-borda--base{ opacity: 0; }
 
 /* ---- manifesto ---- */
 
@@ -772,10 +780,7 @@ a{ color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 1.4s var(--ease);
 }
-
-.project__link:hover .project__shot{ transform: scale(1.03); }
 
 /* Alinhado a direita, embaixo da coluna das capas: o olho termina a lista
    ali, e nao na coluna de texto. O display vira flex para o margin-left auto
@@ -1567,7 +1572,6 @@ a{ color: inherit; text-decoration: none; }
 
 
   .project__link:hover .project__media{ box-shadow: none; }
-  .project__link:hover .project__shot{ transform: none; }
 
   /* ---- secoes ---- */
   .sobre{ grid-template-columns: 1fr; }

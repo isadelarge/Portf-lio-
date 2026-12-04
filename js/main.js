@@ -243,10 +243,23 @@
       window.scrollY > 0 && nav.getBoundingClientRect().top <= 0);
   }
 
+  /* O desfoque da borda de baixo some quando o rodape aparece. Compara com a
+     base da viewport, e nao por IntersectionObserver, pelo mesmo motivo das
+     outras contas daqui: um salto de uma vez ate o fim da pagina passa por
+     cima do observador sem ele acusar. */
+  var rodape = document.querySelector('.rodape');
+
+  function marcarRodape() {
+    if (!rodape) return;
+    root.classList.toggle('rodape-a-vista',
+      rodape.getBoundingClientRect().top <= root.clientHeight);
+  }
+
   function aoRolar() {
     marcarPreso();
     marcarIntro();
     esconderFundoCoberto();
+    marcarRodape();
   }
 
   aoRolar();
