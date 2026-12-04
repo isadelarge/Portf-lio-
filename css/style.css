@@ -203,6 +203,41 @@ a{ color: inherit; text-decoration: none; }
 
     .navbar__fundo{ display: block; }
 
+    /* A faixa so acende quando a folha branca chega na barra.
+
+       Durante a intro e toda a viagem, quem esta atras da barra e o proprio
+       gradiente da intro, em tela cheia. A faixa desenhava o MESMO campo por
+       cima dele, num segundo contexto de WebGL. Na melhor das hipoteses ela
+       empata com o que ja esta la, e nunca soma; e nem sempre empata. Os dois
+       contextos desenham por conta propria, e quando um apresenta um quadro
+       mais velho que o outro aparece um retangulo da altura da barra, visivel
+       onde o gradiente passa claro. Medido numa captura: 7 niveis de salto nas
+       duas bordas da faixa, dez vezes o degrau normal do gradiente.
+
+       Apagada ate la, nao existe segunda copia para discordar da primeira.
+
+       O estado vem do is-past-intro, que o JS ja calculava para nada: ele vira
+       verdadeiro quando o topo da folha alcanca a base da barra, que e o
+       primeiro instante em que ha branco atras dela. Sem JS a faixa fica acesa,
+       que e o certo: sem a viagem da intro a barra nasce presa no topo. */
+    .js .navbar__fundo{
+      opacity: 0;
+      transition: opacity .3s var(--ease);
+    }
+
+    /* Acende sem transicao, de proposito. O texto da barra e branco: se a
+       faixa levasse 0,3s para chegar, haveria um intervalo com branco atras
+       dela e nada embaixo do texto. Acender no quadro exato em que a folha
+       encosta e invisivel, porque nesse instante ainda ha gradiente atras da
+       barra inteira, que e o mesmo campo que a faixa desenha.
+
+       Na volta a transicao vale: subindo, a faixa some sobre o gradiente, e
+       ali um fade nao custa nada. */
+    .js .navbar.is-past-intro .navbar__fundo{
+      opacity: 1;
+      transition: none;
+    }
+
     /* O canvas e colado no topo da viewport, e nao na barra: enquanto a barra
        desce os 100svh da intro, ele sobe a mesma distancia. O que se ve pela
        janela e sempre a fatia certa do campo, e durante a intro a faixa e
