@@ -203,13 +203,22 @@
   var backdrop = document.getElementById('topo');
   var folha = document.querySelector('.page');
 
-  /* O corte e a folha branca alcancar a base da navbar. Nao da para usar o
-     bloco escuro: ele agora e fixed, entao a base dele e sempre a base da
-     viewport e a conta nunca viraria. */
+  /* O corte e a folha branca alcancar a base da barra PRESA. Nao da para usar
+     o bloco escuro: ele e fixed, entao a base dele e sempre a base da
+     viewport e a conta nunca viraria.
+
+     E nao da para ler a base do retangulo da propria barra. A viagem da intro
+     e uma animacao de scroll, que roda no compositor, e o translate que a main
+     thread enxerga fica parado no valor inicial: medido com scroll em 860, o
+     retangulo ainda dizia 411..490, a posicao do meio da tela. A conta virava
+     ainda no meio da viagem, com gradiente atras da barra.
+
+     offsetHeight e altura de layout e nao passa por transform nenhum. Presa no
+     topo, a base da barra e a propria altura dela. */
   function marcarIntro() {
     if (!nav || !folha) return;
     nav.classList.toggle('is-past-intro',
-      folha.getBoundingClientRect().top <= nav.getBoundingClientRect().bottom);
+      folha.getBoundingClientRect().top <= nav.offsetHeight);
   }
 
   /* O fundo da intro e fixo, entao continuaria desenhando para sempre atras
